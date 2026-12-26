@@ -49,6 +49,9 @@ jobs:
             set -- --generate-notes
           fi
 
+          # A suffixed tag (v1.2.3-alpha.1) must not become the latest release.
+          case "${GITHUB_REF_NAME}" in *-*) set -- "$@" --prerelease ;; esac
+
           gh release create "${GITHUB_REF_NAME}" \
             "haskell-production-lab-${GITHUB_REF_NAME}.tar.gz" \
             "haskell-production-lab-${GITHUB_REF_NAME}.zip" \
